@@ -17,7 +17,9 @@ COPY . .
 # O comando 'bootJar' gera exclusivamente o artefato executável
 # com o Spring Boot embutido, evitando a geração do arquivo '-plain.jar' que causa
 # conflito no comando COPY --from=build /app/build/libs/*.jar.
-RUN gradle bootJar --no-daemon
+# Executa o build utilizando o cache do Gradle no Docker para evitar downloads repetidos.
+RUN --mount=type=cache,target=/root/.gradle gradle bootJar --no-daemon
+
 
 # =====================================================================
 # ETAPA 2: Imagem Final de Execução (Runtime Leve com Alpine)
